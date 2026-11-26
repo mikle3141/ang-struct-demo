@@ -1,0 +1,63 @@
+<main class="page">
+  <h1>{{ title }}</h1>
+  <p class="lead">Вне цикла <code>item</code> — это поле: {{ item }}</p>
+
+  <section>
+    <h2>*appUnless</h2>
+    <button type="button" (click)="toggleHidden()">
+      {{ hidden ? 'Показать блок' : 'Спрятать блок' }}
+    </button>
+    <p *appUnless="hidden; else spare">Блок виден, пока <code>hidden</code> ложно.</p>
+    <ng-template #spare>
+      <p>Запасной шаблон <code>#spare</code>.</p>
+    </ng-template>
+  </section>
+
+  <section>
+    <h2>*ngIf и as</h2>
+    <button type="button" (click)="clearUser()">
+      {{ user === null ? 'Вернуть пользователя' : 'Убрать пользователя' }}
+    </button>
+    <p *ngIf="user as chosen">Выбран {{ chosen }}. Поле user: {{ user }}</p>
+  </section>
+
+  <section>
+    <h2>*ngFor на ng-container</h2>
+    <ul>
+      <ng-container *ngFor="let item of catalog; trackBy: trackItem; let i = index">
+        <li>{{ i }} — {{ item }}</li>
+      </ng-container>
+    </ul>
+  </section>
+
+  <section>
+    <h2>[ngSwitch]</h2>
+    <p>
+      <button type="button" (click)="setKind('note')">note</button>
+      <button type="button" (click)="setKind('task')">task</button>
+      <button type="button" (click)="setKind('other')">other</button>
+    </p>
+    <div [ngSwitch]="kind">
+      <p *ngSwitchCase="'note'">Заметка</p>
+      <p *ngSwitchCase="'task'">Задача</p>
+      <p *ngSwitchDefault>Другое</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>*appRepeat</h2>
+    <ul>
+      <li *appRepeat="let row of notes; trackBy: trackNote">{{ row.title }}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>ng-template и let-</h2>
+    <ng-template #rowView let-row let-i="index">
+      <p>{{ i }}: {{ row.title }}</p>
+    </ng-template>
+    <ng-container *ngTemplateOutlet="rowView; context: outletContext"></ng-container>
+  </section>
+
+  <app-inline-board></app-inline-board>
+</main>

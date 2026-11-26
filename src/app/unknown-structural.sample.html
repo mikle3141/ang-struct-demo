@@ -1,0 +1,13 @@
+<!--
+  Файл не подключён как template, чтобы ng build его не проверял.
+  Откройте его в IDE: *noSuchDir помечается неизвестной связкой.
+  *ngIf, *ngFor и *appUnless предупреждения не дают.
+-->
+<section>
+  <p *ngIf="user">известный ngIf</p>
+  <p *ngFor="let item of catalog">известный ngFor</p>
+  <p *appUnless="hidden">своя директива</p>
+  <p *noSuchDir="hidden">неизвестная структурная директива</p>
+  <ng-template></ng-template>
+  <ng-container></ng-container>
+</section>
